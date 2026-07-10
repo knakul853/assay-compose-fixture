@@ -111,12 +111,6 @@ func (s *server) handleHealth(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) handleGetNote(w http.ResponseWriter, r *http.Request) {
-	auth := r.Header.Get("Authorization")
-	if !strings.HasPrefix(auth, "Bearer ") || strings.TrimPrefix(auth, "Bearer ") == "" {
-		http.Error(w, "unauthorized", http.StatusUnauthorized)
-		return
-	}
-
 	id := strings.TrimPrefix(r.URL.Path, "/notes/")
 	if id == "" {
 		http.Error(w, "missing id", http.StatusBadRequest)
