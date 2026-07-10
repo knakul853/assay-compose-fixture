@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+      - redis
+    environment:
+      DATABASE_URL: postgres://assay:assay@db:5432/assay?sslmode=disable
+      REDIS_URL: redis://redis:6379
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: assay
+      POSTGRES_PASSWORD: assay
+      POSTGRES_DB: assay
+
+  redis:
+    image: redis:7-alpine
